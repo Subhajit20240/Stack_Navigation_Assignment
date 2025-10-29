@@ -3,14 +3,27 @@ import React from "react";
 import Feather from "@expo/vector-icons/Feather";
 import WeekDaySelector from "../components/global/WeekDaySelector";
 import ActivityCard from "../components/global/ActivityCard";
+import AntDesign from '@expo/vector-icons/AntDesign';
 
-const HomeScreen = () => {
+import { MaterialIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { TouchableOpacity } from "react-native";
+import { ScrollView } from "react-native";
+
+const HomeScreen = ({navigation}) => {
   return (
+
+  
+    
     <View style={{ flex: 1, backgroundColor: "#fff" }}>
 
+        
+    <ScrollView>
       <View style={styles.container1}>
+    
 
-        <View style={styles.images}>
+            <View style={styles.images}>
           <Image
             source={{
               uri: "https://images.pexels.com/photos/1704488/pexels-photo-1704488.jpeg",
@@ -43,6 +56,21 @@ const HomeScreen = () => {
         <Text style={{fontSize:22, fontWeight:"bold", color:"black"}}>Your Plan</Text>
       </View>
       <ActivityCard/>
+
+
+        </ScrollView>
+
+        
+      <View style={{flexDirection:"row", justifyContent:"space-around",marginBottom:30 }}>
+        <View>
+        <TouchableOpacity onPress={() => navigation.navigate("Dashboard")}>
+            <AntDesign name="home" size={24} color="black" />
+          </TouchableOpacity>
+        </View>
+        <View><MaterialIcons name="dashboard" size={24} color="black" /></View>
+        <View> <Ionicons name="stats-chart-sharp" size={24} color="black" /></View>
+        <View><MaterialCommunityIcons name="face-man-profile" size={24} color="black" /></View>
+      </View>
     </View>
   );
 };
